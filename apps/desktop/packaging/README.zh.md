@@ -138,7 +138,7 @@ Linux 打包始终未签名，并使用本地构建 profile。它不读取发布
 
 Linux 安装包会把固定版本 `@playwright/mcp` 所需的 Chromium 安装到 `resources/playwright-browsers`，Desktop 通过 `PLAYWRIGHT_BROWSERS_PATH` 把该目录传给 Host。Linux 上首次创建的 Desktop 配置还会挂载 `@deepseek-ai/dsh-browser-use-playwright-bundle`，因此无需手动安装插件即可使用 `mcp__playwright-mcp__*` 工具，包括 `browser_start_recording` 和 `browser_stop_recording`。仅在离线构建且通过其他路径提供 Chromium 时设置 `DSH_DESKTOP_SKIP_PLAYWRIGHT_BROWSER=1`；打包前把匹配的浏览器目录放到 `apps/desktop/.desktop-build/targets/linux-x64/playwright-browsers`。此时组合包回退到 Playwright 的常规浏览器发现逻辑。
 
-隔离构建主机在预置 `DSH_DESKTOP_PACKAGE_CACHE_DIR/downloads` 和 `DSH_DESKTOP_PACKAGE_CACHE_DIR/pnpm-store` 后可设置 `DSH_DESKTOP_OFFLINE=1`。该标志让运行时两次 pnpm 安装都使用 `--offline`；缓存不完整时会失败，而不是访问 registry。工作区依赖仍需单独执行 `pnpm install --offline --store-dir <预置 store>`。
+隔离构建主机在预置 `DSH_DESKTOP_PACKAGE_CACHE_DIR/downloads`、`DSH_DESKTOP_PACKAGE_CACHE_DIR/pnpm-store` 和 `DSH_DESKTOP_PACKAGE_CACHE_DIR/pnpm-cache` 后可设置 `DSH_DESKTOP_OFFLINE=1`。该标志让运行时两次 pnpm 安装都使用 `--offline`；缓存不完整时会失败，而不是访问 registry。工作区依赖仍需单独执行 `pnpm install --offline --store-dir <预置 store>`；pnpm metadata 离线不可用时还需预置 `XDG_CACHE_HOME`。
 
 赋予执行权限后运行 AppImage：
 

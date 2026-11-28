@@ -46,6 +46,8 @@ describe('desktop build paths', () => {
     expect(arm64.downloads).not.toContain(`${sep}targets${sep}`)
     expect(arm64.pnpmStore).toBe(x64.pnpmStore)
     expect(arm64.pnpmStore).not.toContain(`${sep}targets${sep}`)
+    expect(arm64.pnpmCache).toBe(x64.pnpmCache)
+    expect(arm64.pnpmCache).not.toContain(`${sep}targets${sep}`)
   })
 
   it('retains target outputs while relocating caches through the supplied environment', () => {
@@ -53,12 +55,13 @@ describe('desktop build paths', () => {
     const environment = { DSH_DESKTOP_PACKAGE_CACHE_DIR: cache }
     const defaults = desktopTargetBuildPaths('win-x64', {})
     const paths = resolveDesktopTargetBuildPaths(environment, 'win32', 'x64')
-    expect(paths).toEqual({ ...defaults, downloads: join(cache, 'downloads'), pnpmStore: join(cache, 'pnpm-store') })
+    expect(paths).toEqual({ ...defaults, downloads: join(cache, 'downloads'), pnpmCache: join(cache, 'pnpm-cache'), pnpmStore: join(cache, 'pnpm-store') })
     expect(desktopTargetBuildPaths('mac-arm64', environment).pnpmStore).toBe(paths.pnpmStore)
     for (const target of ['mac-arm64', 'mac-x64', 'win-x64', 'linux-x64'] as const) {
       const configured = desktopTargetBuildPaths(target, environment)
       expect(configured.downloads).toBe(join(cache, 'downloads'))
       expect(configured.pnpmStore).toBe(join(cache, 'pnpm-store'))
+      expect(configured.pnpmCache).toBe(join(cache, 'pnpm-cache'))
       expect(configured.root).not.toContain(cache)
     }
     expect(defaults.pnpmStore).toBe(resolve(defaults.root, '../..', 'pnpm-store'))

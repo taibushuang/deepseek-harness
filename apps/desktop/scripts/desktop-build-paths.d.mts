@@ -17,6 +17,7 @@ export interface DesktopTargetBuildPaths {
   readonly packedLandlock: string
   readonly playwrightBrowsers: string
   readonly downloads: string
+  readonly pnpmCache: string
   readonly pnpmStore: string
 }
 
